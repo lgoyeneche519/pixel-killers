@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://g8fso706bc73"]
+
+[ext_resource type="Script" uid="uid://bqxv3svwf7tkd" path="res://Scenes/sounds.gd" id="1_1iso0"]
+[ext_resource type="AudioStream" uid="uid://cf6vp3pjyy1bh" path="res://Audio/coin-recieved-230517.mp3" id="1_em0nx"]
+[ext_resource type="AudioStream" uid="uid://c6q7woam7j6l2" path="res://Audio/simple_jump.mp3" id="2_j0dtx"]
+[ext_resource type="AudioStream" uid="uid://bow3tfswjmqdp" path="res://Audio/434016__abczezeze__yinglaek.mp3" id="3_j0dtx"]
+
+[node name="Sounds" type="Node"]
+script = ExtResource("1_1iso0")
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_em0nx")
+volume_db = -10.495
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_j0dtx")
+volume_db = -10.495
+
+[node name="GameSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_j0dtx")
+volume_db = -2.862
+parameters/looping = false

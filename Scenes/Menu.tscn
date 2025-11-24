@@ -1,0 +1,134 @@
+[gd_scene load_steps=6 format=3 uid="uid://crev1nu3by587"]
+
+[ext_resource type="Script" uid="uid://dqgq5ypfj8g00" path="res://Scenes/menu.gd" id="1_syfuq"]
+[ext_resource type="Texture2D" uid="uid://chgxksifjp5wx" path="res://Assets/Blue.png" id="2_syfuq"]
+[ext_resource type="Texture2D" uid="uid://3op7y68cmouc" path="res://Assets/cooltext492531680752027.png" id="3_s2c3o"]
+[ext_resource type="Texture2D" uid="uid://6qtvg5i3xxrb" path="res://Assets/Dust Particle.png" id="4_ma218"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_idohh"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(144, -10, 1)
+angle_min = -262.6
+angle_max = 110.10001
+direction = Vector3(1, 1, 0)
+spread = 105.517
+gravity = Vector3(0, 50, 0)
+
+[node name="Menu" type="Node"]
+script = ExtResource("1_syfuq")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_syfuq")
+stretch_mode = 1
+
+[node name="Nivel1" type="Button" parent="TextureRect2"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.42900002
+anchor_top = 0.66800004
+anchor_right = 0.42900002
+anchor_bottom = 0.66800004
+offset_left = -225.20801
+offset_top = -12.864014
+offset_right = -164.20801
+offset_bottom = 19.135986
+grow_vertical = 2
+text = "Nivel 1"
+
+[node name="Nivel2" type="Button" parent="TextureRect2"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.583
+anchor_top = 0.66800004
+anchor_right = 0.583
+anchor_bottom = 0.67
+offset_left = -325.61603
+offset_top = -11.864014
+offset_right = -264.61603
+offset_bottom = 18.839996
+grow_vertical = 2
+text = "Nivel 2"
+
+[node name="Nivel3" type="Button" parent="TextureRect2"]
+visible = false
+layout_mode = 0
+offset_left = 762.0
+offset_top = 418.0
+offset_right = 860.0
+offset_bottom = 457.0
+text = "Nivel 3
+"
+
+[node name="Nivel4" type="Button" parent="TextureRect2"]
+visible = false
+layout_mode = 0
+offset_left = 539.0
+offset_top = 552.0
+offset_right = 637.0
+offset_bottom = 591.0
+text = "Nivel 4
+"
+
+[node name="Play" type="Button" parent="TextureRect2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 486.0
+offset_top = 423.0
+offset_right = 671.80646
+offset_bottom = 471.0
+theme_override_colors/font_color = Color(0.90481764, 0.6130103, 0.8449832, 1)
+theme_override_font_sizes/font_size = 32
+text = "PLAY"
+
+[node name="Nivel 5" type="Button" parent="TextureRect2"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 536.0
+offset_top = 494.0
+offset_right = 628.4839
+offset_bottom = 541.0
+text = "Nivel 5"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.46400002
+anchor_right = 0.5
+anchor_bottom = 0.46400002
+offset_left = -341.0
+offset_top = -91.672
+offset_right = 327.09302
+offset_bottom = 79.328
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_s2c3o")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(574, -43)
+scale = Vector2(4, 4)
+amount = 500
+amount_ratio = 0.7923
+texture = ExtResource("4_ma218")
+lifetime = 17.26
+process_material = SubResource("ParticleProcessMaterial_idohh")
+
+[connection signal="pressed" from="TextureRect2/Nivel1" to="." method="_on_nivel_1_pressed"]
+[connection signal="pressed" from="TextureRect2/Nivel2" to="." method="_on_nivel_2_pressed"]
+[connection signal="pressed" from="TextureRect2/Nivel3" to="." method="_on_nivel_3_pressed"]
+[connection signal="pressed" from="TextureRect2/Nivel4" to="." method="_on_nivel_4_pressed"]
+[connection signal="pressed" from="TextureRect2/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="TextureRect2/Nivel 5" to="." method="_on_nivel_5_pressed"]
