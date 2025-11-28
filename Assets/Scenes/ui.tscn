@@ -1,0 +1,140 @@
+[gd_scene load_steps=8 format=3 uid="uid://cuo5pqft82wgd"]
+
+[ext_resource type="Script" uid="uid://cu1tvo1q4q34u" path="res://Assets/Scenes/ui.gd" id="1_lol2r"]
+[ext_resource type="Texture2D" uid="uid://bfol2hg3dd040" path="res://Assets/Free/Menu/Buttons/Settings.png" id="1_vjwkc"]
+[ext_resource type="Texture2D" uid="uid://wmo7ilxekeml" path="res://Assets/Free/Menu/Buttons/Restart.png" id="2_lol2r"]
+[ext_resource type="Script" uid="uid://di0d2xl1m1cw2" path="res://Assets/Scenes/pause.gd" id="4_ow7u8"]
+
+[sub_resource type="FontVariation" id="FontVariation_nyfeo"]
+
+[sub_resource type="SystemFont" id="SystemFont_6vu14"]
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgelw"]
+bg_color = Color(0.8156863, 0.8117647, 0, 1)
+border_color = Color(0.09095341, 0.09095341, 0.09095341, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_lol2r")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -90.0
+offset_right = 168.0
+offset_bottom = -34.0
+grow_vertical = 0
+
+[node name="PointsLabel" type="Label" parent="Panel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 1.0
+offset_right = 4.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = SubResource("FontVariation_nyfeo")
+theme_override_font_sizes/font_size = 28
+text = "Points: 0"
+vertical_alignment = 1
+
+[node name="BPause" type="Button" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -66.0
+offset_top = 5.0
+offset_right = -37.0
+offset_bottom = 35.0
+grow_horizontal = 0
+icon = ExtResource("1_vjwkc")
+
+[node name="BRestart" type="Button" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -34.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 35.0
+grow_horizontal = 0
+icon = ExtResource("2_lol2r")
+
+[node name="Pause" type="Node" parent="."]
+script = ExtResource("4_ow7u8")
+
+[node name="PausePanel" type="Panel" parent="Pause"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Pause/PausePanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -279.0
+offset_top = -193.0
+offset_right = 280.0
+offset_bottom = -83.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.76735574, 0.76508325, 3.85046e-07, 1)
+theme_override_font_sizes/font_size = 80
+text = "GAME PAUSED"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause/PausePanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.503
+anchor_top = 0.574
+anchor_right = 0.503
+anchor_bottom = 0.574
+offset_left = -149.95605
+offset_top = -99.451996
+offset_right = 150.04395
+offset_bottom = 104.048004
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Resume" type="Button" parent="Pause/PausePanel/VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_6vu14")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_sgelw")
+text = "RESUME"
+
+[node name="Menu" type="Button" parent="Pause/PausePanel/VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_6vu14")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_sgelw")
+text = "BACK TO MENU"
+
+[connection signal="pressed" from="BPause" to="Pause" method="_on_b_pause_pressed"]
+[connection signal="pressed" from="BRestart" to="Pause" method="_on_b_restart_pressed"]
+[connection signal="pressed" from="Pause/PausePanel/VBoxContainer/Resume" to="Pause" method="_on_resume_pressed"]
+[connection signal="pressed" from="Pause/PausePanel/VBoxContainer/Menu" to="Pause" method="_on_menu_pressed"]

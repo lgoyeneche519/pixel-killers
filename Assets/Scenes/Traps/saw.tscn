@@ -1,0 +1,108 @@
+[gd_scene load_steps=14 format=3 uid="uid://bh4hakvk7535t"]
+
+[ext_resource type="Script" uid="uid://bg7pvurf5hfch" path="res://Assets/Scenes/Enemies/IA.gd" id="1_j552c"]
+[ext_resource type="Texture2D" uid="uid://cbqp0iqh65h8f" path="res://Assets/Free/Traps/Saw/On (38x38).png" id="2_jkip4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouhbv"]
+atlas = ExtResource("2_jkip4")
+region = Rect2(0, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1elsx"]
+atlas = ExtResource("2_jkip4")
+region = Rect2(38, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckjei"]
+atlas = ExtResource("2_jkip4")
+region = Rect2(76, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ro7wy"]
+atlas = ExtResource("2_jkip4")
+region = Rect2(114, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qk1lc"]
+atlas = ExtResource("2_jkip4")
+region = Rect2(152, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1m7tv"]
+atlas = ExtResource("2_jkip4")
+region = Rect2(190, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgctb"]
+atlas = ExtResource("2_jkip4")
+region = Rect2(228, 0, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ce4h4"]
+atlas = ExtResource("2_jkip4")
+region = Rect2(266, 0, 38, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8vh0n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouhbv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1elsx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ckjei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ro7wy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qk1lc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1m7tv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgctb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ce4h4")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6omt5"]
+radius = 10.049875
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mvtgi"]
+radius = 14.334303
+
+[node name="Saw" type="CharacterBody2D"]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_j552c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_8vh0n")
+animation = &"Run"
+autoplay = "Run"
+frame_progress = 0.1615228
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 2)
+shape = SubResource("CircleShape2D_6omt5")
+
+[node name="Right" type="RayCast2D" parent="."]
+target_position = Vector2(40, 0)
+collision_mask = 4
+
+[node name="Left" type="RayCast2D" parent="."]
+target_position = Vector2(-30, 0)
+collision_mask = 4
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.9999995, 0.5)
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_mvtgi")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

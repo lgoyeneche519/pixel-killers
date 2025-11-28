@@ -1,0 +1,133 @@
+[gd_scene load_steps=18 format=3 uid="uid://b73hdeuhxp8ts"]
+
+[ext_resource type="Script" uid="uid://bg7pvurf5hfch" path="res://Assets/Scenes/Enemies/IA.gd" id="1_n3mei"]
+[ext_resource type="Texture2D" uid="uid://uewtnf7s2rrn" path="res://Assets/Free/Enemies/AngryPig/Run (36x30).png" id="1_nhuxt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3mei"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(0, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbh2b"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(36, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bc1tw"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(72, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67sjb"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(108, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbv0a"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(144, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owfgs"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(180, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxt1i"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(216, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k33wp"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(252, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvuyi"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(288, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6448s"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(324, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8h6j"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(360, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cd7sc"]
+atlas = ExtResource("1_nhuxt")
+region = Rect2(396, 0, 36, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8vh0n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3mei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbh2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bc1tw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67sjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbv0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owfgs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxt1i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k33wp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvuyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6448s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8h6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cd7sc")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1frq"]
+size = Vector2(58, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nhuxt"]
+size = Vector2(20.666668, 20.333334)
+
+[node name="Pig" type="CharacterBody2D"]
+script = ExtResource("1_n3mei")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_8vh0n")
+animation = &"Run"
+autoplay = "Run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 2)
+shape = SubResource("RectangleShape2D_p1frq")
+
+[node name="Right" type="RayCast2D" parent="."]
+target_position = Vector2(40, 0)
+collision_mask = 4
+
+[node name="Left" type="RayCast2D" parent="."]
+target_position = Vector2(-30, 0)
+collision_mask = 4
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.9999995, 0.5)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_nhuxt")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
