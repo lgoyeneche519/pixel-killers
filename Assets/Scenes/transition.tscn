@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3 uid="uid://d4k1ivxomlfh5"]
+
+[sub_resource type="GDScript" id="GDScript_dla8d"]
+script/source = "extends CanvasLayer
+
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+func _ready():
+	layer = -1
+	$AnimationPlayer.play(\"Trans1\")
+func change_scene(path: String)->void:
+	layer = 1
+	animation_player.play(\"Trans1\")
+	await($AnimationPlayer.animation_finished)
+	get_tree().change_scene_to_file(path)
+	animation_player.play(\"Trans1\")
+	await($AnimationPlayer.animation_finished)
+	layer = -1
+"
+
+[sub_resource type="Animation" id="Animation_v5tu0"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_a2xpe"]
+resource_name = "Trans1"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fs55q"]
+_data = {
+&"RESET": SubResource("Animation_v5tu0"),
+&"Trans1": SubResource("Animation_a2xpe")
+}
+
+[node name="Transition" type="CanvasLayer"]
+script = SubResource("GDScript_dla8d")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0253638, 0.0253638, 0.025363795, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fs55q")
+}

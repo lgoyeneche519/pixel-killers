@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://db5hujfj2a67a"]
+
+[ext_resource type="Texture2D" uid="uid://dxstsh02veuhe" path="res://Assets/Free/Items/Fruits/Collected.png" id="1_rp46r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugv1r"]
+atlas = ExtResource("1_rp46r")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oc1id"]
+atlas = ExtResource("1_rp46r")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gvw2"]
+atlas = ExtResource("1_rp46r")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2y3gu"]
+atlas = ExtResource("1_rp46r")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vq4uq"]
+atlas = ExtResource("1_rp46r")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0scy"]
+atlas = ExtResource("1_rp46r")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6j3sy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugv1r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oc1id")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gvw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2y3gu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vq4uq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0scy")
+}],
+"loop": false,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="Particle" type="AnimatedSprite2D"]
+texture_filter = 1
+scale = Vector2(2.4, 2.4)
+sprite_frames = SubResource("SpriteFrames_6j3sy")
+autoplay = "default"
+frame = 5
+frame_progress = 1.0
